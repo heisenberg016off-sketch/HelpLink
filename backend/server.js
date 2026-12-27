@@ -6,6 +6,8 @@ const mongoose = require("mongoose");
 const cors = require("cors");
 const helmet = require("helmet");
 
+const authRoutes = require("./routes/auth");
+
 const app = express();
 
 app.use(helmet());
@@ -32,8 +34,13 @@ app.get("/", (req, res) => {
   });
 });
 
+// Authentication routes
+app.use("/api/auth", authRoutes);
+
 // Database connection
-if (process.env.MONGODB_URI) {
+if (!process.env.MONGODB_URI) {
+  console.error("MONGODB_URI is not configured.");
+} else {
   mongoose
     .connect(process.env.MONGODB_URI)
     .then(() => {
@@ -42,8 +49,6 @@ if (process.env.MONGODB_URI) {
     .catch((error) => {
       console.error("MongoDB connection failed:", error.message);
     });
-} else {
-  console.log("MongoDB URI is not configured yet.");
 }
 
 // Start server
