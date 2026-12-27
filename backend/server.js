@@ -1,0 +1,54 @@
+
+require("dotenv").config();
+
+const express = require("express");
+const mongoose = require("mongoose");
+const cors = require("cors");
+const helmet = require("helmet");
+
+const app = express();
+
+app.use(helmet());
+
+app.use(cors({
+  origin: [
+    "https://helplink-pearl.vercel.app",
+    "http://localhost:3000",
+    "http://127.0.0.1:5500"
+  ]
+}));
+
+app.use(express.json({ limit: "1mb" }));
+
+// Health check
+app.get("/", (req, res) => {
+  res.json({
+    success: true,
+    message: "Welcome to HELPLINK Backend API!",
+    database:
+      mongoose.connection.readyState === 1
+        ? "Connected"
+        : "Not connected"
+  });
+});
+
+// Database connection
+if (process.env.MONGODB_URI) {
+  mongoose
+    .connect(process.env.MONGODB_URI)
+    .then(() => {
+      console.log("HELPLINK MongoDB connected!");
+    })
+    .catch((error) => {
+      console.error("MongoDB connection failed:", error.message);
+    });
+} else {
+  console.log("MongoDB URI is not configured yet.");
+}
+
+// Start server
+const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, () => {
+  console.log(`HELPLINK server running on port ${PORT}`);
+});
