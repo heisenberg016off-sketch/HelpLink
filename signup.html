@@ -1,10 +1,228 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#f7faff"><meta name="description" content="HELPLINK connects people who need help with volunteers and trusted organizations across India."><title>Sign Up | HELPLINK</title><link rel="stylesheet" href="css/style.css"></head><body><header><div class="container nav">
-<a class="brand" href="index.html"><span class="brand-mark">🤝</span>HELPLINK</a>
-<nav class="navlinks" id="navlinks">
-<a href="index.html">Home</a><a href="about.html">About Us</a><a href="categories.html">Categories</a><a href="find-help.html">Find Help</a><a href="volunteers.html">Volunteers</a><a href="organizations.html">Organizations</a><a href="community.html">Community</a>
-</nav><div class="nav-actions"><a class="btn btn-outline" href="login.html">Login</a><a class="btn btn-primary" href="signup.html">Sign Up</a><button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu">☰</button></div></div></header><main><section class="section"><div class="container"><div class="section-head"><div class="kicker">Join the community</div><h2>Create Your Account</h2><p>Choose how you would like to participate in HELPLINK.</p></div><div class="preview form-card"><form onsubmit="demoSubmit(event)"><div class="field"><label>Full name</label><input required placeholder="Your full name"></div><div class="field"><label>Email address</label><input type="email" required placeholder="you@example.com"></div><div class="field"><label>Join as</label><select required><option value="">Choose a role</option><option>Help Seeker</option><option>Volunteer</option><option>Contributor</option><option>Organization</option></select></div><div class="field"><label>Password</label><input type="password" required minlength="8" placeholder="Create a password"></div><button class="btn btn-primary">Continue →</button></form><p>Already registered? <a href="login.html">Login</a></p></div></div></section></main><footer><div class="container"><div class="footer-grid">
-<div><a class="brand footer-brand" href="index.html"><span class="brand-mark">🤝</span>HELPLINK</a><p class="footer-about">Making help accessible to everyone. Building a nationwide network of kindness through meaningful connections.</p></div>
-<div class="footer-col"><h4>Discover</h4><a href="about.html">About Us</a><a href="categories.html">Help Categories</a><a href="find-help.html">Find Help</a><a href="volunteers.html">Volunteer</a></div>
-<div class="footer-col"><h4>Get Involved</h4><a href="organizations.html">Organizations</a><a href="community.html">Community Projects</a><a href="community.html">Success Stories</a></div>
-<div class="footer-col"><h4>Information</h4><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms & Conditions</a><a href="help-centre.html">Help Centre</a></div>
-</div><div class="copyright"><span>HELPLINK © 2026. All Rights Reserved.</span><span>Connecting Kindness. Creating Change.</span></div></div></footer><div class="toast" id="toast" role="status"></div><div class="ai-float"><button id="helplinkAiLauncher" class="ai-launcher" aria-label="Open HELPLINK AI assistant">✦ <span>Ask HELPLINK AI</span></button><section class="ai-widget" id="helplinkAiWidget" aria-label="HELPLINK AI preview" hidden><div class="ai-widget-head"><div><b>✦ HELPLINK AI</b><small>Community support assistant · Preview</small></div><button id="helplinkAiClose" aria-label="Close assistant">×</button></div><div class="ai-widget-body"><p class="ai-widget-message">Vanakkam! I can help you explore categories, find donation listings and understand how HELPLINK works.</p><div class="ai-quick"><button type="button" data-ai="Show me donation categories">Donation categories</button><button type="button" data-ai="How can I volunteer?">How to volunteer</button></div><form id="helplinkAiForm"><input id="helplinkAiInput" placeholder="Ask a question..." aria-label="Ask HELPLINK AI"><button type="submit" aria-label="Send">➤</button></form><small class="ai-preview-note">Preview only — live AI replies will be connected later.</small></div></section></div><script src="js/script.js"></script></body></html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7faff">
+  <meta name="description" content="Join HELPLINK and connect with volunteers and trusted organizations across India.">
+  <title>Sign Up | HELPLINK</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">🤝</span>HELPLINK
+    </a>
+    <nav class="navlinks" id="navlinks">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="categories.html">Categories</a>
+      <a href="find-help.html">Find Help</a>
+      <a href="volunteers.html">Volunteers</a>
+      <a href="organizations.html">Organizations</a>
+      <a href="community.html">Community</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-outline" href="login.html">Login</a>
+      <a class="btn btn-primary" href="signup.html">Sign Up</a>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">Join the community</div>
+      <h2>Create Your Account</h2>
+      <p>Choose how you would like to participate in HELPLINK.</p>
+    </div>
+
+    <div class="preview form-card">
+      <form id="signupForm">
+
+        <div class="field">
+          <label for="signupName">Full name</label>
+          <input id="signupName" type="text"
+            placeholder="Your full name"
+            minlength="2" maxlength="80" required>
+        </div>
+
+        <div class="field">
+          <label for="signupEmail">Email address</label>
+          <input id="signupEmail" type="email"
+            placeholder="you@example.com" required>
+        </div>
+
+        <div class="field">
+          <label for="signupRole">Join as</label>
+          <select id="signupRole" required>
+            <option value="">Choose a role</option>
+            <option value="help_seeker">Help Seeker</option>
+            <option value="volunteer">Volunteer</option>
+            <option value="contributor">Contributor</option>
+            <option value="organization">Organization</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="signupPassword">Password</label>
+          <input id="signupPassword" type="password"
+            minlength="8" maxlength="128"
+            placeholder="Create a password" required>
+        </div>
+
+        <button class="btn btn-primary" id="signupButton" type="submit">
+          Create Account →
+        </button>
+
+        <p id="signupMessage" role="status" aria-live="polite"></p>
+      </form>
+
+      <p>Already registered? <a href="login.html">Login</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand footer-brand" href="index.html">
+          <span class="brand-mark">🤝</span>HELPLINK
+        </a>
+        <p class="footer-about">
+          Making help accessible to everyone. Building a nationwide
+          network of kindness through meaningful connections.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Discover</h4>
+        <a href="about.html">About Us</a>
+        <a href="categories.html">Help Categories</a>
+        <a href="find-help.html">Find Help</a>
+        <a href="volunteers.html">Volunteer</a>
+      </div>
+      <div class="footer-col">
+        <h4>Get Involved</h4>
+        <a href="organizations.html">Organizations</a>
+        <a href="community.html">Community Projects</a>
+        <a href="community.html">Success Stories</a>
+      </div>
+      <div class="footer-col">
+        <h4>Information</h4>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms & Conditions</a>
+        <a href="help-centre.html">Help Centre</a>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>HELPLINK © 2026. All Rights Reserved.</span>
+      <span>Connecting Kindness. Creating Change.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<div class="ai-float">
+  <button id="helplinkAiLauncher" class="ai-launcher"
+    aria-label="Open HELPLINK AI assistant">
+    ✦ <span>Ask HELPLINK AI</span>
+  </button>
+  <section class="ai-widget" id="helplinkAiWidget"
+    aria-label="HELPLINK AI preview" hidden>
+    <div class="ai-widget-head">
+      <div>
+        <b>✦ HELPLINK AI</b>
+        <small>Community support assistant · Preview</small>
+      </div>
+      <button id="helplinkAiClose" aria-label="Close assistant">×</button>
+    </div>
+    <div class="ai-widget-body">
+      <p class="ai-widget-message">
+        Vanakkam! I can help you explore categories,
+        find donation listings and understand how HELPLINK works.
+      </p>
+      <div class="ai-quick">
+        <button type="button" data-ai="Show me donation categories">
+          Donation categories
+        </button>
+        <button type="button" data-ai="How can I volunteer?">
+          How to volunteer
+        </button>
+      </div>
+      <form id="helplinkAiForm">
+        <input id="helplinkAiInput" placeholder="Ask a question..."
+          aria-label="Ask HELPLINK AI">
+        <button type="submit" aria-label="Send">➤</button>
+      </form>
+      <small class="ai-preview-note">
+        Preview only — live AI replies will be connected later.
+      </small>
+    </div>
+  </section>
+</div>
+
+<script src="js/script.js"></script>
+
+<script>
+const API_URL = "https://helplink-backend.onrender.com";
+
+const signupForm = document.getElementById("signupForm");
+const signupButton = document.getElementById("signupButton");
+const signupMessage = document.getElementById("signupMessage");
+
+signupForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  signupButton.disabled = true;
+  signupButton.textContent = "Creating Account...";
+  signupMessage.textContent = "Please wait...";
+
+  const userData = {
+    name: document.getElementById("signupName").value.trim(),
+    email: document.getElementById("signupEmail").value.trim(),
+    password: document.getElementById("signupPassword").value,
+    role: document.getElementById("signupRole").value
+  };
+
+  try {
+    const response = await fetch(`${API_URL}/api/auth/register`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(userData)
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.message || "Registration failed.");
+    }
+
+    signupMessage.textContent =
+      "Account created successfully! You can now log in.";
+
+    signupForm.reset();
+
+  } catch (error) {
+    signupMessage.textContent =
+      error.message === "Failed to fetch"
+        ? "Unable to connect. Please try again."
+        : error.message;
+  } finally {
+    signupButton.disabled = false;
+    signupButton.textContent = "Create Account →";
+  }
+});
+</script>
+
+</body>
+</html>
