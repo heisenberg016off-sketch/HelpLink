@@ -193,7 +193,11 @@ loginForm.addEventListener("submit", async (event) => {
     sessionStorage.setItem("helplinkUser", JSON.stringify(result.user));
     sessionStorage.setItem("helplinkToken", result.token);
 
-    loginMessage.textContent = "Login successful!";
+    loginMessage.textContent = "Login successful! Redirecting...";
+
+setTimeout(() => {
+  window.location.href = "dashboard.html";
+}, 1000);
 
   } catch (error) {
     loginMessage.textContent =
