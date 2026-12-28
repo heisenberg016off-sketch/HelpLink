@@ -1,0 +1,379 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contributor Dashboard | HELPLINK</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #f4f7fc;
+      color: #0f172a;
+      font-family: Arial, sans-serif;
+    }
+
+    .layout { display: flex; min-height: 100vh; }
+
+    .sidebar {
+      width: 250px;
+      background: #0f172a;
+      color: white;
+      padding: 28px 18px;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      font-size: 25px;
+      font-weight: 800;
+      margin: 0 0 40px 10px;
+    }
+
+    .brand span { color: #f59e0b; }
+
+    .nav-label {
+      color: #94a3b8;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      margin: 25px 10px 12px;
+    }
+
+    .nav-link {
+      display: block;
+      padding: 13px 14px;
+      color: #cbd5e1;
+      text-decoration: none;
+      border-radius: 9px;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      background: #d97706;
+      color: white;
+    }
+
+    .main { flex: 1; min-width: 0; }
+
+    .topbar {
+      height: 75px;
+      background: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 35px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .topbar h3 { font-size: 15px; }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+    }
+
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #fef3c7;
+      color: #b45309;
+      display: grid;
+      place-items: center;
+      font-weight: bold;
+    }
+
+    .content {
+      padding: 35px;
+      max-width: 1300px;
+      margin: auto;
+    }
+
+    .welcome {
+      background: linear-gradient(120deg, #b45309, #f59e0b, #ea580c);
+      color: white;
+      border-radius: 18px;
+      padding: 35px;
+      margin-bottom: 28px;
+    }
+
+    .welcome h1 { font-size: 29px; margin: 0 0 12px; }
+    .welcome p { color: #fff7ed; line-height: 1.6; }
+
+    .primary-btn {
+      display: inline-block;
+      background: white;
+      color: #b45309;
+      padding: 12px 19px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    .section-title {
+      font-size: 19px;
+      margin: 30px 0 17px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: white;
+      padding: 23px;
+      border: 1px solid #e5eaf2;
+      border-radius: 14px;
+    }
+
+    .card-label { color: #64748b; font-size: 13px; }
+    .card-number { font-size: 28px; font-weight: 800; margin-top: 12px; }
+
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .action-card {
+      background: white;
+      border: 1px solid #e5eaf2;
+      border-radius: 14px;
+      padding: 22px;
+      text-decoration: none;
+      color: #0f172a;
+      transition: .2s;
+    }
+
+    .action-card:hover {
+      transform: translateY(-3px);
+      border-color: #f59e0b;
+    }
+
+    .action-icon { font-size: 27px; }
+    .action-card h3 { font-size: 16px; }
+    .action-card p {
+      color: #64748b;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .activity {
+      background: white;
+      padding: 24px;
+      border-radius: 14px;
+      border: 1px solid #e5eaf2;
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    .logout {
+      display: block;
+      margin-top: 30px;
+      padding: 12px;
+      width: 100%;
+      background: #1e293b;
+      border: 1px solid #475569;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    @media(max-width: 850px) {
+      .sidebar { width: 205px; }
+      .stats, .actions { grid-template-columns: repeat(2, 1fr); }
+      .content { padding: 22px; }
+    }
+
+    @media(max-width: 600px) {
+      .layout { display: block; }
+      .sidebar { width: 100%; padding: 16px; }
+      .brand { margin: 0 0 15px; }
+      .nav-label { display: none; }
+      .sidebar nav {
+        display: flex;
+        overflow-x: auto;
+        gap: 6px;
+      }
+      .nav-link { white-space: nowrap; margin: 0; }
+      .topbar { padding: 0 18px; }
+      .content { padding: 18px; }
+      .welcome { padding: 25px; }
+      .welcome h1 { font-size: 23px; }
+      .stats, .actions { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="brand">HELP<span>LINK</span></div>
+
+    <div class="nav-label">CONTRIBUTOR MENU</div>
+    <nav>
+      <a href="#" class="nav-link active">▦ Overview</a>
+      <a href="marketplace.html" class="nav-link">🎁 Donation Marketplace</a>
+      <a href="post-donation.html" class="nav-link">＋ Post a Donation</a>
+      <a href="#" class="nav-link">▤ My Contributions</a>
+      <a href="#" class="nav-link">♡ Donation Requests</a>
+    </nav>
+
+    <div class="nav-label">ACCOUNT</div>
+    <a href="settings.html" class="nav-link">⚙ Settings</a>
+    <a href="help-centre.html" class="nav-link">? Help Centre</a>
+
+    <button class="logout" id="logoutButton">Log Out ↗</button>
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <h3>Contributor Dashboard</h3>
+      <div class="profile">
+        <div class="avatar" id="avatar">C</div>
+        <span id="profileName">Loading...</span>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <section class="welcome">
+        <h1 id="welcomeHeading">Welcome, Contributor!</h1>
+        <p>Your generosity can give useful items a new purpose and bring hope to others.</p>
+        <a href="post-donation.html" class="primary-btn">Post a Donation →</a>
+      </section>
+
+      <h2 class="section-title">Your Contribution Overview</h2>
+
+      <section class="stats">
+        <div class="card">
+          <div class="card-label">My Donations</div>
+          <div class="card-number">—</div>
+          <div class="card-label">Donation data coming soon</div>
+        </div>
+
+        <div class="card">
+          <div class="card-label">Active Listings</div>
+          <div class="card-number">—</div>
+          <div class="card-label">Listing data coming soon</div>
+        </div>
+
+        <div class="card">
+          <div class="card-label">Completed Donations</div>
+          <div class="card-number">—</div>
+          <div class="card-label">Donation data coming soon</div>
+        </div>
+      </section>
+
+      <h2 class="section-title">Quick Actions</h2>
+
+      <section class="actions">
+
+        <a href="post-donation.html" class="action-card">
+          <div class="action-icon">📦</div>
+          <h3>Post a Donation</h3>
+          <p>List useful items that someone else may need.</p>
+        </a>
+
+        <a href="marketplace.html" class="action-card">
+          <div class="action-icon">🎁</div>
+          <h3>Browse Donations</h3>
+          <p>Explore approved free donation listings.</p>
+        </a>
+
+        <a href="categories.html" class="action-card">
+          <div class="action-icon">🌍</div>
+          <h3>Community Needs</h3>
+          <p>Discover categories where your contributions can help.</p>
+        </a>
+
+      </section>
+
+      <h2 class="section-title">Recent Contributions</h2>
+
+      <section class="activity">
+        No contributions yet. Your donation updates will appear here.
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<script>
+  const API_URL = "https://helplink-backend.onrender.com";
+
+  async function loadProfile() {
+    const token = sessionStorage.getItem("helplinkToken");
+
+    if (!token) {
+      window.location.href = "login.html";
+      return;
+    }
+
+    try {
+      const response = await fetch(`${API_URL}/api/user/profile`, {
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error("Session expired. Please log in again.");
+      }
+
+      const user = result.user;
+
+      if (user.role !== "contributor") {
+        const dashboards = {
+          help_seeker: "help-seeker-dashboard.html",
+          volunteer: "volunteer-dashboard.html",
+          organization: "organization-dashboard.html",
+          admin: "admin-dashboard.html"
+        };
+
+        window.location.replace(
+          dashboards[user.role] || "dashboard.html"
+        );
+        return;
+      }
+
+      document.getElementById("welcomeHeading").textContent =
+        `Welcome back, ${user.name}!`;
+
+      document.getElementById("profileName").textContent = user.name;
+
+      document.getElementById("avatar").textContent =
+        user.name.charAt(0).toUpperCase();
+
+    } catch (error) {
+      sessionStorage.removeItem("helplinkToken");
+      sessionStorage.removeItem("helplinkUser");
+      alert(error.message);
+      window.location.href = "login.html";
+    }
+  }
+
+  document.getElementById("logoutButton").addEventListener("click", () => {
+    sessionStorage.removeItem("helplinkToken");
+    sessionStorage.removeItem("helplinkUser");
+    window.location.href = "login.html";
+  });
+
+  loadProfile();
+</script>
+
+</body>
+</html>
