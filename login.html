@@ -154,7 +154,100 @@
 <script src="js/script.js"></script>
 
 <script>
+
+<script>
 const API_URL = "https://helplink-backend.onrender.com";
+
+const loginForm = document.getElementById("loginForm");
+const loginButton = document.getElementById("loginButton");
+const loginMessage = document.getElementById("loginMessage");
+
+const dashboardPages = {
+  help_seeker: "help-seeker-dashboard.html",
+  volunteer: "volunteer-dashboard.html",
+  contributor: "contributor-dashboard.html",
+  organization: "organization-dashboard.html",
+  admin: "admin-dashboard.html"
+};
+
+loginForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  loginButton.disabled = true;
+  loginButton.textContent = "Logging in...";
+  loginMessage.textContent = "Please wait...";
+
+  const loginData = {
+    email: document.getElementById("loginEmail").value.trim(),
+    password: document.getElementById("loginPassword").value
+  };
+
+  try {
+    // Step 1: Verify login details
+    const loginResponse = await fetch(`${API_URL}/api/auth/login`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(loginData)
+    });
+
+    const loginResult = await loginResponse.json();
+
+    if (!loginResponse.ok || !loginResult.success) {
+      throw new Error(loginResult.message || "Login failed.");
+    }
+
+    // Step 2: Save temporary login session
+    sessionStorage.setItem("helplinkToken", loginResult.token);
+    sessionStorage.setItem(
+      "helplinkUser",
+      JSON.stringify(loginResult.user)
+    );
+
+    // Step 3: Ask backend for the verified account role
+    const profileResponse = await fetch(`${API_URL}/api/user/profile`, {
+      headers: {
+        "Authorization": `Bearer ${loginResult.token}`
+      }
+    });
+
+    const profileResult = await profileResponse.json();
+
+    if (!profileResponse.ok || !profileResult.success) {
+      throw new Error("Unable to verify your account.");
+    }
+
+    // Step 4: Select the correct dashboard
+    const userRole = profileResult.user.role;
+    const dashboard = dashboardPages[userRole];
+
+    if (!dashboard) {
+      throw new Error("Your account role is not recognized.");
+    }
+
+    loginMessage.textContent = "Login successful! Redirecting...";
+
+    setTimeout(() => {
+      window.location.replace(dashboard);
+    }, 800);
+
+  } catch (error) {
+    sessionStorage.removeItem("helplinkToken");
+    sessionStorage.removeItem("helplinkUser");
+
+    loginMessage.textContent =
+      error.message === "Failed to fetch"
+        ? "Unable to connect. Please try again."
+        : error.message;
+
+  } finally {
+    loginButton.disabled = false;
+    loginButton.textContent = "Login →";
+  }
+});
+</script>
+
 
 const loginForm = document.getElementById("loginForm");
 const loginButton = document.getElementById("loginButton");
