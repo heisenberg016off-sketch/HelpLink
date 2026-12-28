@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | HELPLINK</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .dashboard-container {
+      max-width: 1100px;
+      margin: 60px auto;
+      padding: 24px;
+    }
+    .dashboard-card {
+      background: #ffffff;
+      padding: 32px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+    .dashboard-label {
+      color: #64748b;
+      margin-bottom: 8px;
+    }
+    .dashboard-role {
+      color: #2563eb;
+      font-weight: 700;
+    }
+    .logout-button {
+      margin-top: 24px;
+      padding: 12px 22px;
+      background: #0f172a;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="dashboard-container">
+    <section class="dashboard-card">
+      <p class="dashboard-label">HELPLINK PERSONAL DASHBOARD</p>
+      <h1 id="welcomeHeading">Loading your dashboard...</h1>
+      <p id="roleText"></p>
+      <p id="dashboardMessage">Please wait while we load your profile.</p>
+      <button id="logoutButton" class="logout-button" hidden>
+        Log Out
+      </button>
+    </section>
+  </main>
+
+  <script>
+    const API_URL = "https://helplink-backend.onrender.com";
+
+    async function loadDashboard() {
+      const token = sessionStorage.getItem("helplinkToken");
+
+      if (!token) {
+        window.location.href = "login.html";
+        return;
+      }
+
+      try {
+        const response = await fetch(`${API_URL}/api/user/profile`, {
+          headers: {
+            "Authorization": `Bearer ${token}`
+          }
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(result.message || "Session expired.");
+        }
+
+        const user = result.user;
+
+        const roleNames = {
+          help_seeker: "Help Seeker",
+          volunteer: "Volunteer",
+          contributor: "Contributor",
+          organization: "Organization",
+          admin: "Administrator"
+        };
+
+        document.getElementById("welcomeHeading").textContent =
+          `Welcome, ${user.name}!`;
+
+        document.getElementById("roleText").textContent =
+          `Account Type: ${roleNames[user.role] || "User"}`;
+
+        document.getElementById("dashboardMessage").textContent =
+          "Your HELPLINK dashboard is ready. More features will be added here.";
+
+        document.getElementById("logoutButton").hidden = false;
+
+      } catch (error) {
+        sessionStorage.removeItem("helplinkToken");
+        sessionStorage.removeItem("helplinkUser");
+        alert(error.message || "Unable to load your dashboard.");
+        window.location.href = "login.html";
+      }
+    }
+
+    document.getElementById("logoutButton").addEventListener("click", () => {
+      sessionStorage.removeItem("helplinkToken");
+      sessionStorage.removeItem("helplinkUser");
+      window.location.href = "login.html";
+    });
+
+    loadDashboard();
+  </script>
+</body>
+</html>
