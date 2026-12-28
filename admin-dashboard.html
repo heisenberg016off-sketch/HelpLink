@@ -19,10 +19,7 @@
       font-family: Arial, sans-serif;
     }
 
-    .admin-layout {
-      min-height: 100vh;
-      display: flex;
-    }
+    .admin-layout { min-height: 100vh; display: flex; }
 
     .sidebar {
       width: 250px;
@@ -32,19 +29,9 @@
       flex-shrink: 0;
     }
 
-    .brand {
-      font-size: 25px;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
+    .brand { font-size: 25px; font-weight: 800; margin-bottom: 8px; }
     .brand span { color: #10b981; }
-
-    .admin-label {
-      color: #94a3b8;
-      font-size: 12px;
-      margin-bottom: 35px;
-    }
+    .admin-label { color: #94a3b8; font-size: 12px; margin-bottom: 35px; }
 
     .nav-link {
       display: block;
@@ -56,17 +43,12 @@
       font-size: 14px;
     }
 
-    .nav-link.active,
-    .nav-link:hover {
+    .nav-link.active, .nav-link:hover {
       background: #1e293b;
       color: white;
     }
 
-    .main {
-      flex: 1;
-      min-width: 0;
-      padding: 30px;
-    }
+    .main { flex: 1; min-width: 0; padding: 30px; }
 
     .topbar {
       display: flex;
@@ -77,11 +59,7 @@
       margin-bottom: 30px;
     }
 
-    .topbar h1 {
-      margin: 0 0 7px;
-      font-size: 27px;
-    }
-
+    .topbar h1 { margin: 0 0 7px; font-size: 27px; }
     .muted { color: #64748b; }
 
     .admin-badge {
@@ -107,28 +85,12 @@
       border: 1px solid #e2e8f0;
     }
 
-    .stat-card p {
-      color: #64748b;
-      margin: 0 0 13px;
-      font-size: 14px;
-    }
-
-    .stat-card h2 {
-      margin: 0;
-      font-size: 29px;
-    }
-
+    .stat-card p { color: #64748b; margin: 0 0 13px; font-size: 14px; }
+    .stat-card h2 { margin: 0; font-size: 29px; }
     .panel { margin-bottom: 22px; }
 
-    .panel h2 {
-      margin: 0 0 9px;
-      font-size: 19px;
-    }
-
-    .panel p {
-      color: #64748b;
-      line-height: 1.6;
-    }
+    .panel h2 { margin: 0 0 9px; font-size: 19px; }
+    .panel p { color: #64748b; line-height: 1.6; }
 
     .management-grid {
       display: grid;
@@ -142,15 +104,8 @@
       border-radius: 12px;
     }
 
-    .management-card h3 {
-      margin: 0 0 8px;
-      font-size: 16px;
-    }
-
-    .management-card p {
-      font-size: 13px;
-      margin: 0 0 15px;
-    }
+    .management-card h3 { margin: 0 0 8px; font-size: 16px; }
+    .management-card p { font-size: 13px; margin: 0 0 15px; }
 
     .management-card a {
       color: #2563eb;
@@ -176,6 +131,105 @@
       font-size: 14px;
     }
 
+    .review-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .action-button {
+      border: none;
+      border-radius: 8px;
+      padding: 11px 16px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .refresh-button { background: #e2e8f0; color: #0f172a; }
+    .approve-button { background: #10b981; color: white; }
+    .reject-button { background: #fee2e2; color: #b91c1c; }
+
+    .action-button:disabled { opacity: .55; cursor: not-allowed; }
+
+    .donation-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .donation-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 18px;
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    .donation-photo {
+      width: 100%;
+      height: 145px;
+      object-fit: cover;
+      border-radius: 9px;
+      background: #f1f5f9;
+    }
+
+    .donation-details h3 { margin: 0 0 10px; font-size: 18px; }
+    .donation-details p { margin: 7px 0; font-size: 13px; }
+
+    .donation-status {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 20px;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 11px;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    .review-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 15px;
+    }
+
+    .reason-input {
+      width: 100%;
+      max-width: 450px;
+      padding: 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      margin-top: 12px;
+      font: inherit;
+    }
+
+    .review-message {
+      padding: 13px;
+      margin-top: 15px;
+      border-radius: 8px;
+      font-size: 13px;
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    .review-message.error { background: #fee2e2; color: #b91c1c; }
+    .review-message.success { background: #dcfce7; color: #166534; }
+
+    .empty-state {
+      text-align: center;
+      padding: 35px 15px;
+      color: #64748b;
+      background: #f8fafc;
+      border-radius: 10px;
+    }
+
     @media (max-width: 950px) {
       .stats { grid-template-columns: repeat(2, 1fr); }
     }
@@ -186,6 +240,8 @@
       .main { padding: 18px; }
       .management-grid { grid-template-columns: 1fr; }
       .topbar h1 { font-size: 23px; }
+      .donation-card { grid-template-columns: 1fr; }
+      .donation-photo { max-width: 100%; height: 190px; }
     }
 
     @media (max-width: 380px) {
@@ -195,7 +251,6 @@
 </head>
 
 <body>
-
 <div class="admin-layout">
 
   <aside class="sidebar">
@@ -230,7 +285,7 @@
 
       <div class="stat-card">
         <p>Pending Donations</p>
-        <h2>—</h2>
+        <h2 id="pendingCount">—</h2>
       </div>
 
       <div class="stat-card">
@@ -252,12 +307,27 @@
       </p>
 
       <div class="status-note">
-        Dashboard statistics will appear here after the management
+        Dashboard statistics will appear after their management
         and analytics APIs are connected. No sample figures are shown.
       </div>
     </section>
 
     <section class="panel" id="donations">
+      <h2>Donation Review Panel</h2>
+      <p>Review volunteer-submitted donations before they become publicly visible.</p>
+
+      <div class="review-toolbar">
+        <span class="muted" id="reviewStatus">Loading donation submissions...</span>
+        <button class="action-button refresh-button" id="refreshDonations">
+          ↻ Refresh
+        </button>
+      </div>
+
+      <div id="reviewMessage" aria-live="polite"></div>
+      <div class="donation-list" id="donationList"></div>
+    </section>
+
+    <section class="panel">
       <h2>Platform Management</h2>
       <p>Manage the main HELPLINK activities from one place.</p>
 
@@ -266,7 +336,7 @@
         <div class="management-card">
           <h3>Donation Reviews</h3>
           <p>Review volunteer-submitted donation listings before publication.</p>
-          <a href="marketplace.html">Open Donation Marketplace →</a>
+          <a href="#donations">Open Review Panel →</a>
         </div>
 
         <div class="management-card" id="organizations">
@@ -305,19 +375,22 @@
 <script>
   const API_URL = "https://helplink-backend.onrender.com";
 
-  async function verifyAdmin() {
-    const token = sessionStorage.getItem("helplinkToken");
+  const token = sessionStorage.getItem("helplinkToken");
 
+  const donationList = document.getElementById("donationList");
+  const reviewStatus = document.getElementById("reviewStatus");
+  const reviewMessage = document.getElementById("reviewMessage");
+  const pendingCount = document.getElementById("pendingCount");
+
+  async function verifyAdmin() {
     if (!token) {
       window.location.replace("login.html");
-      return;
+      return false;
     }
 
     try {
       const response = await fetch(`${API_URL}/api/user/profile`, {
-        headers: {
-          "Authorization": `Bearer ${token}`
-        }
+        headers: { "Authorization": `Bearer ${token}` }
       });
 
       const result = await response.json();
@@ -337,16 +410,263 @@
         window.location.replace(
           dashboards[result.user.role] || "login.html"
         );
+        return false;
       }
+
+      return true;
 
     } catch (error) {
       sessionStorage.removeItem("helplinkToken");
       sessionStorage.removeItem("helplinkUser");
       window.location.replace("login.html");
+      return false;
     }
   }
 
-  document.getElementById("logoutButton").addEventListener("click", (event) => {
+  function showMessage(message, type = "") {
+    reviewMessage.textContent = message;
+    reviewMessage.className = "review-message " + type;
+  }
+
+  function createTextElement(tag, text, className = "") {
+    const element = document.createElement(tag);
+    element.textContent = text;
+    if (className) element.className = className;
+    return element;
+  }
+
+  function formatValue(value) {
+    if (value === "like_new") return "Like New";
+    if (!value) return "Not provided";
+
+    return String(value)
+      .replaceAll("_", " ")
+      .replace(/\b\w/g, letter => letter.toUpperCase());
+  }
+
+  async function loadDonations() {
+    reviewStatus.textContent = "Loading donation submissions...";
+    donationList.replaceChildren();
+    reviewMessage.textContent = "";
+
+    try {
+      const response = await fetch(
+        `${API_URL}/api/donations/admin/pending`,
+        {
+          headers: {
+            "Authorization": `Bearer ${token}`
+          }
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || "Unable to load donations.");
+      }
+
+      const donations = Array.isArray(result.donations)
+        ? result.donations
+        : [];
+
+      pendingCount.textContent = donations.length;
+      reviewStatus.textContent =
+        `${donations.length} donation submission(s) awaiting review`;
+
+      if (donations.length === 0) {
+        donationList.appendChild(
+          createTextElement(
+            "div",
+            "There are no pending donations right now.",
+            "empty-state"
+          )
+        );
+        return;
+      }
+
+      donations.forEach(donation => {
+        const card = document.createElement("article");
+        card.className = "donation-card";
+
+        if (donation.photoUrl) {
+          try {
+            const photoURL = new URL(donation.photoUrl);
+
+            if (photoURL.protocol === "https:") {
+              const image = document.createElement("img");
+              image.src = photoURL.href;
+              image.alt = "Donation item";
+              image.className = "donation-photo";
+              image.referrerPolicy = "no-referrer";
+              image.onerror = () => {
+                image.removeAttribute("src");
+                image.alt = "Donation image unavailable";
+              };
+              card.appendChild(image);
+            } else {
+              card.appendChild(
+                createTextElement("div", "Image unavailable", "empty-state")
+              );
+            }
+          } catch {
+            card.appendChild(
+              createTextElement("div", "Image unavailable", "empty-state")
+            );
+          }
+        } else {
+          card.appendChild(
+            createTextElement("div", "No photo provided", "empty-state")
+          );
+        }
+
+        const details = document.createElement("div");
+        details.className = "donation-details";
+
+        details.appendChild(
+          createTextElement("h3", donation.itemName || "Unnamed item")
+        );
+
+        details.appendChild(
+          createTextElement("span", formatValue(donation.status), "donation-status")
+        );
+
+        details.appendChild(
+          createTextElement("p", "Category: " + formatValue(donation.category))
+        );
+
+        details.appendChild(
+          createTextElement("p", "Description: " + (donation.description || "Not provided"))
+        );
+
+        details.appendChild(
+          createTextElement("p", "Condition: " + formatValue(donation.condition))
+        );
+
+        details.appendChild(
+          createTextElement("p", "Quantity: " + (donation.quantity ?? "Not provided"))
+        );
+
+        const location = donation.location || {};
+
+        details.appendChild(
+          createTextElement(
+            "p",
+            "Location: " +
+            [location.city, location.district, location.state]
+              .filter(Boolean).join(", ")
+          )
+        );
+
+        const donorName = donation.donor && donation.donor.name
+          ? donation.donor.name
+          : "Unknown donor";
+
+        details.appendChild(
+          createTextElement("p", "Submitted by: " + donorName)
+        );
+
+        const actions = document.createElement("div");
+        actions.className = "review-actions";
+
+        const approveButton = createTextElement(
+          "button", "✓ Approve", "action-button approve-button"
+        );
+        approveButton.type = "button";
+
+        const rejectButton = createTextElement(
+          "button", "✕ Reject", "action-button reject-button"
+        );
+        rejectButton.type = "button";
+
+        const reasonInput = document.createElement("input");
+        reasonInput.type = "text";
+        reasonInput.maxLength = 500;
+        reasonInput.placeholder = "Reason for rejection (required)";
+        reasonInput.className = "reason-input";
+        reasonInput.setAttribute("aria-label", "Rejection reason");
+
+        approveButton.addEventListener("click", () => {
+          reviewDonation(donation._id, "approved", "", approveButton, rejectButton);
+        });
+
+        rejectButton.addEventListener("click", () => {
+          const reason = reasonInput.value.trim();
+
+          if (!reason) {
+            showMessage("Please enter a reason before rejecting this donation.", "error");
+            reasonInput.focus();
+            return;
+          }
+
+          reviewDonation(donation._id, "rejected", reason, approveButton, rejectButton);
+        });
+
+        actions.append(approveButton, rejectButton);
+
+        details.append(actions, reasonInput);
+        card.appendChild(details);
+        donationList.appendChild(card);
+      });
+
+    } catch (error) {
+      reviewStatus.textContent = "Unable to load donations.";
+      showMessage(error.message || "Please try again.", "error");
+      pendingCount.textContent = "—";
+    }
+  }
+
+  async function reviewDonation(id, decision, reason, approveButton, rejectButton) {
+    if (!id) {
+      showMessage("Donation ID is missing.", "error");
+      return;
+    }
+
+    approveButton.disabled = true;
+    rejectButton.disabled = true;
+
+    try {
+      const response = await fetch(
+        `${API_URL}/api/donations/${encodeURIComponent(id)}/review`,
+        {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${token}`
+          },
+          body: JSON.stringify({
+            decision,
+            ...(decision === "rejected" ? { rejectionReason: reason } : {})
+          })
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || "Review action failed.");
+      }
+
+      showMessage(
+        decision === "approved"
+          ? "Donation approved successfully."
+          : "Donation rejected successfully.",
+        "success"
+      );
+
+      await loadDonations();
+
+    } catch (error) {
+      showMessage(error.message || "Unable to update donation.", "error");
+      approveButton.disabled = false;
+      rejectButton.disabled = false;
+    }
+  }
+
+  document.getElementById("refreshDonations").addEventListener("click", () => {
+    loadDonations();
+  });
+
+  document.getElementById("logoutButton").addEventListener("click", event => {
     event.preventDefault();
 
     sessionStorage.removeItem("helplinkToken");
@@ -355,7 +675,15 @@
     window.location.replace("login.html");
   });
 
-  verifyAdmin();
+  async function startDashboard() {
+    const isAdmin = await verifyAdmin();
+
+    if (isAdmin) {
+      await loadDonations();
+    }
+  }
+
+  startDashboard();
 </script>
 
 </body>
