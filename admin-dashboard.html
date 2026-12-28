@@ -1,0 +1,362 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="HELPLINK Administrator Dashboard">
+  <title>Admin Dashboard | HELPLINK</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #f1f5f9;
+      color: #0f172a;
+      font-family: Arial, sans-serif;
+    }
+
+    .admin-layout {
+      min-height: 100vh;
+      display: flex;
+    }
+
+    .sidebar {
+      width: 250px;
+      background: #0f172a;
+      color: white;
+      padding: 28px 18px;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      font-size: 25px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .brand span { color: #10b981; }
+
+    .admin-label {
+      color: #94a3b8;
+      font-size: 12px;
+      margin-bottom: 35px;
+    }
+
+    .nav-link {
+      display: block;
+      color: #cbd5e1;
+      text-decoration: none;
+      padding: 13px 14px;
+      border-radius: 9px;
+      margin: 7px 0;
+      font-size: 14px;
+    }
+
+    .nav-link.active,
+    .nav-link:hover {
+      background: #1e293b;
+      color: white;
+    }
+
+    .main {
+      flex: 1;
+      min-width: 0;
+      padding: 30px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .topbar h1 {
+      margin: 0 0 7px;
+      font-size: 27px;
+    }
+
+    .muted { color: #64748b; }
+
+    .admin-badge {
+      background: #fee2e2;
+      color: #b91c1c;
+      padding: 9px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .stat-card, .panel {
+      background: white;
+      border-radius: 14px;
+      padding: 22px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .stat-card p {
+      color: #64748b;
+      margin: 0 0 13px;
+      font-size: 14px;
+    }
+
+    .stat-card h2 {
+      margin: 0;
+      font-size: 29px;
+    }
+
+    .panel { margin-bottom: 22px; }
+
+    .panel h2 {
+      margin: 0 0 9px;
+      font-size: 19px;
+    }
+
+    .panel p {
+      color: #64748b;
+      line-height: 1.6;
+    }
+
+    .management-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .management-card {
+      border: 1px solid #e2e8f0;
+      padding: 19px;
+      border-radius: 12px;
+    }
+
+    .management-card h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+    }
+
+    .management-card p {
+      font-size: 13px;
+      margin: 0 0 15px;
+    }
+
+    .management-card a {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    .status-note {
+      background: #eff6ff;
+      color: #1d4ed8;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .logout {
+      display: inline-block;
+      margin-top: 25px;
+      color: #fca5a5;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    @media (max-width: 950px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 650px) {
+      .admin-layout { display: block; }
+      .sidebar { width: 100%; }
+      .main { padding: 18px; }
+      .management-grid { grid-template-columns: 1fr; }
+      .topbar h1 { font-size: 23px; }
+    }
+
+    @media (max-width: 380px) {
+      .stats { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+  <aside class="sidebar">
+    <div class="brand">HELP<span>LINK</span></div>
+    <div class="admin-label">ADMINISTRATION PANEL</div>
+
+    <a class="nav-link active" href="admin-dashboard.html">Dashboard</a>
+    <a class="nav-link" href="#donations">Donation Reviews</a>
+    <a class="nav-link" href="#organizations">Organizations</a>
+    <a class="nav-link" href="#users">User Management</a>
+    <a class="nav-link" href="#activity">Platform Activity</a>
+    <a class="nav-link" href="index.html">Visit Website</a>
+
+    <a class="logout" href="#" id="logoutButton">Log Out →</a>
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <div>
+        <h1>Admin Dashboard</h1>
+        <div class="muted">Manage and monitor HELPLINK.</div>
+      </div>
+      <div class="admin-badge">Administrator</div>
+    </header>
+
+    <section class="stats">
+      <div class="stat-card">
+        <p>Total Users</p>
+        <h2>—</h2>
+      </div>
+
+      <div class="stat-card">
+        <p>Pending Donations</p>
+        <h2>—</h2>
+      </div>
+
+      <div class="stat-card">
+        <p>Organizations</p>
+        <h2>—</h2>
+      </div>
+
+      <div class="stat-card">
+        <p>Completed Requests</p>
+        <h2>—</h2>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Welcome, Administrator</h2>
+      <p>
+        This is your central control panel for managing HELPLINK.
+        Review submissions, verify organizations and monitor platform activity.
+      </p>
+
+      <div class="status-note">
+        Dashboard statistics will appear here after the management
+        and analytics APIs are connected. No sample figures are shown.
+      </div>
+    </section>
+
+    <section class="panel" id="donations">
+      <h2>Platform Management</h2>
+      <p>Manage the main HELPLINK activities from one place.</p>
+
+      <div class="management-grid">
+
+        <div class="management-card">
+          <h3>Donation Reviews</h3>
+          <p>Review volunteer-submitted donation listings before publication.</p>
+          <a href="marketplace.html">Open Donation Marketplace →</a>
+        </div>
+
+        <div class="management-card" id="organizations">
+          <h3>Organization Verification</h3>
+          <p>Review organization registration and verification requests.</p>
+          <a href="#organizations">Coming Soon</a>
+        </div>
+
+        <div class="management-card" id="users">
+          <h3>User Management</h3>
+          <p>Manage help seekers, volunteers, contributors and organizations.</p>
+          <a href="#users">Coming Soon</a>
+        </div>
+
+        <div class="management-card" id="activity">
+          <h3>Platform Activity</h3>
+          <p>Monitor help requests, completed activities and platform usage.</p>
+          <a href="#activity">Coming Soon</a>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Important Security Notice</h2>
+      <p>
+        Administrator access must only be given to authorized people.
+        Public registration cannot create administrator accounts.
+        All important management actions must be verified by the backend.
+      </p>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  const API_URL = "https://helplink-backend.onrender.com";
+
+  async function verifyAdmin() {
+    const token = sessionStorage.getItem("helplinkToken");
+
+    if (!token) {
+      window.location.replace("login.html");
+      return;
+    }
+
+    try {
+      const response = await fetch(`${API_URL}/api/user/profile`, {
+        headers: {
+          "Authorization": `Bearer ${token}`
+        }
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error("Session unavailable");
+      }
+
+      if (result.user.role !== "admin") {
+        const dashboards = {
+          help_seeker: "help-seeker-dashboard.html",
+          volunteer: "volunteer-dashboard.html",
+          contributor: "contributor-dashboard.html",
+          organization: "organization-dashboard.html"
+        };
+
+        window.location.replace(
+          dashboards[result.user.role] || "login.html"
+        );
+      }
+
+    } catch (error) {
+      sessionStorage.removeItem("helplinkToken");
+      sessionStorage.removeItem("helplinkUser");
+      window.location.replace("login.html");
+    }
+  }
+
+  document.getElementById("logoutButton").addEventListener("click", (event) => {
+    event.preventDefault();
+
+    sessionStorage.removeItem("helplinkToken");
+    sessionStorage.removeItem("helplinkUser");
+
+    window.location.replace("login.html");
+  });
+
+  verifyAdmin();
+</script>
+
+</body>
+</html>
