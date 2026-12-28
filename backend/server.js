@@ -8,6 +8,7 @@ const helmet = require("helmet");
 
 const authRoutes = require("./routes/auth");
 const userRoutes = require("./routes/user");
+const adminSetupRoutes = require("./routes/adminSetup");
 
 const app = express();
 
@@ -40,6 +41,7 @@ app.use("/api/auth", authRoutes);
 
 // Protected user profile routes
 app.use("/api/user", userRoutes);
+app.use("/api/admin-setup", adminSetupRoutes);
 
 // Database connection
 if (!process.env.MONGODB_URI) {
